@@ -1,103 +1,108 @@
-# 🤖 VUNIX HUD: Assistente Virtual com IA e Controle Gestual
+J.A.R.V.I.S. — Neural HUD
+Assistente pessoal experimental desenvolvido em Python, com interface futurista inspirada em HUDs de ficção científica. O projeto reúne uma interface gráfica em Pygame/OpenGL, interação por voz e texto e ferramentas para automatizar algumas tarefas no Windows.
+Status: projeto em desenvolvimento. Algumas funções dependem de modelos locais, chaves de API, serviços externos ou configurações específicas do Windows. Nem todos os recursos foram validados em todos os computadores.
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
-![Pygame](https://img.shields.io/badge/Pygame-2.x-green.svg)
-![OpenCV](https://img.shields.io/badge/OpenCV-4.x-red.svg)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10-orange.svg)
-![Status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow.svg)
+Visão geral
+O Jarvis foi pensado como um assistente modular: a interface visual, a conversa com a IA, a voz e as ferramentas do computador trabalham em conjunto.
+Interface e interação
+- HUD renderizado com Pygame e OpenGL 3.3.
+- Olho animado, partículas, efeitos de iluminação, varredura e glitch.
+- Transição visual entre tons azuis/ciano e vermelhos conforme o nível de corrupção.
+- Chat de texto com histórico de conversas, pesquisa e rolagem.
+- Entrada por voz e por texto.
+- Personalidade textual que muda de acordo com o nível de corrupção do HUD.
+Recursos disponíveis no código
+- Conversar com modelos da Groq e usar um modelo local via Ollama como alternativa, quando configurado.
+- Reconhecimento de voz usando Whisper pela API da Groq.
+- Resposta falada usando Piper TTS, com o modelo de voz local configurado.
+- Consultar o clima de uma cidade.
+- Criar lembretes locais com aviso sonoro e janela de notificação.
+- Preparar mensagens para WhatsApp; o envio exige uma confirmação posterior.
+- Abrir programas pela pesquisa do Windows.
+- Controlar algumas funções do Windows, como volume, brilho (quando suportado), janelas e reprodução de mídia.
+- Consultar informações básicas do computador.
+- Ler a área de transferência e digitar texto no aplicativo em foco.
+- Baixar vídeos usando yt-dlp, quando permitido e solicitado.
+- Solicitar geração de imagens e salvar os arquivos localmente.
+- Controle por gestos da mão usando MediaPipe, webcam e OpenCV.
+- Solicitar geração de modelos 3D em GLB por um serviço externo; essa integração depende da autenticação e disponibilidade da API e pode exigir ajustes.
+A disponibilidade de cada ferramenta depende das bibliotecas instaladas, das credenciais configuradas e dos serviços externos utilizados.
+Requisitos
+- Windows 10 ou Windows 11.
+- Python 3.13 é a versão usada no ambiente de desenvolvimento atual; outras versões podem exigir ajustes de dependências.
+- GPU/driver compatível com OpenGL 3.3 para o HUD acelerado por OpenGL.
+- Microfone para entrada por voz.
+- Webcam e o arquivo do modelo MediaPipe para usar controle por gestos.
+- Conexão com a internet para recursos que usam APIs externas.
+- Ollama instalado e com o modelo local configurado, caso queira usar o modo de contingência local.
+Instalação
+Clone o repositório e entre na pasta do projeto:
+git clone <URL_DO_REPOSITORIO>
+cd <PASTA_DO_REPOSITORIO>
+Crie e ative um ambiente virtual (recomendado):
+python -m venv .venv
+.venv\Scripts\activate
+Atualize o pip e instale as dependências:
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Algumas dependências de áudio, vídeo e visão computacional podem precisar de componentes adicionais do Windows ou de uma versão compatível do Python. Se a instalação de um pacote falhar, consulte a documentação desse pacote antes de alterar as versões do ambiente.
+Arquivos locais necessários
+O código importa módulos locais que contêm configurações e credenciais. Eles não devem ser publicados no GitHub:
+- Config.py — deve fornecer as variáveis chavegroq e chavepoli usadas pelo projeto.
+- login.py — módulo local importado pelo programa; mantenha a versão correspondente à sua configuração.
+A voz Piper é carregada a partir destes arquivos na pasta do projeto:
+- pt-BR-razo-medium.onnx
+- pt_BR-razo-medium.onnx.json
+Para ativar o controle por gestos, o código espera o modelo hand_landmarker.task na pasta do projeto.
 
-Um assistente virtual inspirado no **J.A.R.V.I.S. (Homem de Ferro)**, construído do zero em Python. O projeto integra uma interface gráfica estilo HUD (Heads-Up Display) com Inteligência Artificial conversacional, síntese de voz e **Visão Computacional** para controle do sistema operacional por gestos das mãos.
+Não publique chaves de API, arquivos de autenticação, tokens, histórico de conversas ou dados pessoais. O .gitignore do projeto já exclui alguns desses arquivos locais; confira sempre a lista de arquivos antes de fazer git push.
+Executar
+Com as dependências e os arquivos locais preparados, execute o arquivo principal:
+python Jarvis_Neural_HUD_chat_redesign.py
+Se o arquivo principal tiver outro nome no seu clone, use o nome real do arquivo Python que contém a função main().
+Atalhos principais
+Tecla	Ação
+F1	Iniciar interação por voz
+F2	Abrir entrada de texto no HUD principal
+F3	Abrir/fechar a interface completa de chat
+F4	Modo Observação
+F5	Modo Diagnóstico
+F6	Modo de Corrupção Intensa
+Espaço	Pausar/retomar a progressão da corrupção
+R	Reiniciar a corrupção
+G	Alternar o efeito de glow
+F11	Alternar tela cheia
+0	Limpar estado forçado, quando aplicável
+Esc	Cancelar a entrada de texto ou sair do programa, conforme o contexto
 
-*(Substitua o texto acima por um print do seu HUD)*
-<!-- ![Print do HUD](link_para_o_print.png) -->
 
-## 🚀 Funcionalidades
+Dentro do chat F3, os atalhos de corrupção usam Ctrl + Espaço e Ctrl + R para não interferir na digitação.
+Dados criados durante o uso
+O Jarvis pode criar arquivos e pastas locais, por exemplo:
+- memoria.json — histórico principal da conversa.
+- conversas_chat.json — conversas salvas pela interface de chat.
+- Downloads_Jarvis/ — downloads solicitados.
+- Imagens_Jarvis/ — imagens geradas.
+- Modelos_3D/ — modelos GLB gerados, quando a API externa estiver funcionando.
+- input.wav — gravação temporária usada na entrada por voz.
+Esses dados podem conter informações pessoais. Mantenha-os privados e faça backup apenas em locais confiáveis.
+Integrações que ainda não fazem parte do Jarvis
+Google Agenda ainda não está integrado. O Jarvis não consulta, cria, edita ou exclui eventos do Google Calendar nesta versão. Uma integração futura deve ser configurada separadamente, com autorização OAuth e permissões explícitas.
 
-O projeto foi dividido em três pilares principais: Inteligência, Interface e Visão.
-
-### 🧠 Inteligência Artificial e Automação
-- **Conversação com Memória:** Integração com a API da Groq (Llama 3) com histórico de conversa salvo em JSON. O Jarvis lembra do contexto (ex: onde você mora).
-- **Síntese de Voz (TTS):** Respostas faladas com vozes neurais ultrarrealistas (Edge-TTS/gTTS) fatiadas para latência quase zero.
-- **Comandos de Voz:** Transcrição de áudio em tempo real usando Whisper.
-- **Automação do Windows:** Abre programas, envia mensagens no WhatsApp Web, toca músicas no YouTube e consulta a previsão do tempo real (via API wttr.in).
-- **Geração de Mídia:** Criação de imagens (via Pollinations AI) e modelos 3D (via three.ws) a partir de comandos de voz.
-
-### 👁️ Visão Computacional e Controle Gestual (NUI)
-Usando OpenCV e MediaPipe para rastrear a mão do usuário em tempo real (rodando em thread separada).
-- ✊ **Punho Fechado / ✋ Mão Aberta:** Play/Pause em players de mídia.
-- 🤏 **Gesto de Pinça:** Controle de volume do sistema (com filtro de média móvel para evitar tremores da mão).
-- 👆 **Swipe para Cima/Baixo:** Minimizar/Restaurar todas as janelas (Win + D).
-- 👉 **Swipe para Esquerda/Direita:** Alternar entre janelas (Alt + Tab).
-
-### 🖥️ Interface Gráfica (HUD)
-- Interface 3D simulada (Pseudo-3D) rodando a 60 FPS com Pygame.
-- Radar animado, gráficos de espectro de áudio e telemetria do sistema.
-- Suporte a scroll de texto e janela integrada para cópia de código gerado pela IA.
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Linguagem:** Python 3
-- **Interface:** Pygame, Tkinter
-- **Áudio:** PyAudio, gTTS, Edge-TTS
-- **IA e APIs:** Groq (Whisper e Llama 3), Pollinations AI, three.ws, wttr.in
-- **Visão Computacional:** OpenCV, MediaPipe
-- **Automação:** PyAutoGUI, PyWhatKit, subprocess
-
-## ⚙️ Instalação e Execução
-
-### Pré-requisitos
-- Python 3.10 ou superior.
-- Uma webcam funcional (para o modo gestual).
-- Uma chave de API gratuita na [Groq Cloud](https://console.groq.com/).
-
-### Passo a Passo
-
-1. Clone o repositório:
-   bash
-   git clone https://github.com/SEU_USUARIO/vunix-hud-jarvis.git
-   cd vunix-hud-jarvis
-   
-
-2. Instale as dependências:
-   bash
-   pip install -r requirements.txt
-   
-   *(Crie um arquivo requirements.txt com: pygame, pyaudio, groq, gtts, edge-tts, opencv-python, mediapipe, pyautogui, pywhatkit, requests)*
-
-3. Configure as chaves de API:
-   Crie um arquivo config.py na raiz do projeto e adicione sua chave:
-   python
-   CHAVE_GROQ = "gsk_sua_chave_aqui"
-   CHAVE_POLLINATIONS = "sk_sua_chave_aqui"
-   
-   *(Atenção: Adicione o config.py ao seu .gitignore).*
-
-4. Baixe o modelo do MediaPipe:
-   Baixe o arquivo hand_landmarker.task no [site oficial do MediaPipe](https://developers.google.com/mediapipe/solutions/vision/hand_landmarker) e coloque na raiz do projeto.
-
-5. Execute o assistente:
-   bash
-   python main.py
-   
-
-## 🎮 Como Usar
-
-- **Aperte F1:** Para falar com o Jarvis via microfone.
-- **Aperte F2:** Para digitar a pergunta.
-- **Modo Gestual:** Fale "Jarvis, ligar modo mão" e faça os gestos na frente da câmera.
-- **Aperte G:** Liga/desliga o efeito de brilho (Glow) do HUD para melhorar a performance.
-
-## 🧠 Arquitetura do Código
-
-O projeto foi construído pensando em **concorrência e separação de responsabilidades**:
-- A interface (Pygame) roda na thread principal para manter os 60 FPS.
-- O processamento de áudio, IA e visão computacional rodam em threads secundárias (threading), evitando que o HUD congele enquanto a IA "pensa" ou a câmera processa os frames.
-- A memória de conversa é persistida localmente em JSON, com limite de contexto para economizar tokens da API.
-
-## 👨‍💻 Autor
-
-Desenvolvido por **Vinicius (12 anos)**.
-Estudante apaixonado por Engenharia de Software, Inteligência Artificial e Cibersegurança.
-
----
-*Este projeto foi construído para fins de estudo, explorando a integração de LLMs, visão computacional e interfaces gráficas em Python.*
+Outras ideias em planejamento não devem ser consideradas funções disponíveis até serem implementadas e testadas no projeto.
+Segurança e uso responsável
+O Jarvis pode executar ações no computador, como digitar texto, fechar processos, alterar volume, controlar janelas e solicitar desligamento ou reinicialização. Revise o que está sendo solicitado antes de autorizar ações e teste primeiro em um ambiente seguro.
+- Não coloque chaves de API ou tokens diretamente em arquivos públicos.
+- Não compartilhe Config.py, login.py, credentials.json, credenciais.json ou token.json.
+- Use o recurso de preparação de WhatsApp e confira destinatário e mensagem antes de confirmar o envio.
+- Use câmera e reconhecimento de gestos apenas com conhecimento das pessoas envolvidas e respeitando a privacidade.
+- A geração e o download de conteúdo devem respeitar direitos autorais, permissões e os termos dos serviços utilizados.
+- Peça ajuda de um responsável ao configurar contas, credenciais ou funções que possam afetar o computador.
+Tecnologias utilizadas
+Python · Pygame · PyOpenGL · NumPy · Groq · OpenAI SDK · Piper TTS · Whisper · MediaPipe · OpenCV · PyAutoGUI · Requests · yt-dlp
+Contribuições
+Sugestões, relatos de bugs e melhorias são bem-vindos. Ao contribuir:
+1. Descreva o problema ou a melhoria.
+2. Evite enviar credenciais, tokens, históricos pessoais ou arquivos grandes de modelos.
+3. Teste as alterações antes de abrir uma contribuição e informe o que foi realmente testado.
+Desenvolvido como um projeto pessoal e experimental de programação, automação e interfaces futuristas.
