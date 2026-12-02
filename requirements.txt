@@ -1,0 +1,36 @@
+# JARVIS - dependencias Python
+# Projeto desenvolvido e utilizado principalmente no Windows com Python 3.13.
+# Instale com: python -m pip install -r requirements.txt
+
+# Interface, HUD e renderizacao OpenGL
+pygame
+PyOpenGL
+PyOpenGL-accelerate
+numpy
+
+# IA e modelos de linguagem
+openai
+groq
+openai-whisper
+
+# Audio, voz e reconhecimento
+PyAudio
+pyttsx3
+edge-tts
+sounddevice
+piper-tts
+
+# Visao computacional e gestos
+mediapipe
+opencv-python
+
+# Automacao do Windows e utilitarios
+pyautogui
+pyperclip
+pywhatkit
+requests
+psutil
+screen-brightness-control
+pycaw; platform_system == "Windows"
+comtypes; platform_system == "Windows"
+yt-dlp
